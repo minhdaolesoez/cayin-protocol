@@ -1,0 +1,4 @@
+# /etc/udev/rules.d/69-cayin-ru3.rules
+# Grants active desktop seat access (WebHID & hidraw) to Cayin RU3 without root.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2d87", ATTRS{idProduct}=="003a", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2d87", ATTRS{idProduct}=="003b", TAG+="uaccess"
