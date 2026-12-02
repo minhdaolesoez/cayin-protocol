@@ -14,7 +14,7 @@ Reverse-engineered USB HID / WebHID protocol specification, TypeScript SDK, inte
 - **10-Band Parametric EQ Studio (`Slot 9` / `PEQ_CUSTOM`)**:
   - Interactive draggable SVG frequency response curve (`20 Hz – 20 kHz` at `96 kHz` DSP rate).
   - True signed **Q30** fixed-point biquad encoding (`2^30`, negated feedback `-a1/a0, -a2/a0`) matching SPV5068 silicon bit-for-bit.
-  - Hardware per-slot integer **Preamp (`-16..+16 dB`)** via byte `34` of `0x09` frames + automatic clipping headroom calculator.
+  - Hardware per-slot integer **Preamp (`-16..+16 dB`)** via byte `34` of `0x09` frames.
   - Supports `Peak (PK)`, `LowShelf (LSC)`, `HighShelf (HSC)`, `LowPass (LPQ)`, `HighPass (HPQ)`, and `Bypass`, plus switching across all 10 hardware EQ modes (`OFF`, `Jazz`, `Pop`, `Rock`, `Dance`, `R&B`, `Classical`, `Hip-Hop`, `Custom GEQ`, `Custom PEQ`).
   - Bidirectional **Equalizer APO / AutoEQ / Squiglink `.txt`** and **Cayin `.cyeq`** import & export.
 - **Full Hardware & DAC Register Control**:

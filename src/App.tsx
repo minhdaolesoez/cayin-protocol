@@ -8,7 +8,6 @@ import {
   RotateCcw,
   Save,
   Sliders,
-  Sparkles,
   Terminal,
   Upload,
   Usb,
@@ -28,11 +27,8 @@ import {
   SimulatedRu3Transport,
   WebHidRu3Transport,
   buildWritePeqBandPayload,
-  computeAutoHeadroomPreamp,
   createFlatProfile,
-  evaluateBandResponseDb,
   formatHex,
-  generateLogFrequencies,
   parseEqProfileText,
   serializeToAutoEqTxt,
   serializeToCayinCyeq,
@@ -47,37 +43,6 @@ import { EqGraph } from './components/EqGraph.tsx';
 import { OledPreview } from './components/OledPreview.tsx';
 
 type ActiveTab = 'peq' | 'hardware' | 'sniffer' | 'protocol';
-
-const SAMPLE_PROFILES: ReadonlyArray<{ name: string; txt: string }> = [
-  {
-    name: 'Moondrop Aria 2 Fine-Tuned',
-    txt: `Preamp: -4 dB
-Filter 1: ON LSC Fc 35 Hz Gain 2.2 dB Q 0.7
-Filter 2: ON LSC Fc 80 Hz Gain 1.2 dB Q 1.1
-Filter 3: ON PK Fc 250 Hz Gain 1 dB Q 1.2
-Filter 4: ON PK Fc 650 Hz Gain -0.8 dB Q 1.4
-Filter 5: ON PK Fc 1800 Hz Gain 0.8 dB Q 1.6
-Filter 6: ON PK Fc 3200 Hz Gain -1.2 dB Q 2
-Filter 7: ON PK Fc 4800 Hz Gain 1 dB Q 2.2
-Filter 8: ON PK Fc 6300 Hz Gain -2.5 dB Q 3
-Filter 9: ON PK Fc 8500 Hz Gain -1.8 dB Q 2.8
-Filter 10: ON HSC Fc 12000 Hz Gain 1.5 dB Q 0.7`,
-  },
-  {
-    name: 'Sub-Bass Shelf & Air',
-    txt: `Preamp: -5 dB
-Filter 1: ON LSC Fc 65 Hz Gain 4.5 dB Q 0.71
-Filter 2: ON PK Fc 220 Hz Gain -1.2 dB Q 1.1
-Filter 3: ON PK Fc 1000 Hz Gain 0 dB Q 1.0
-Filter 4: ON PK Fc 2800 Hz Gain 1.6 dB Q 1.5
-Filter 5: ON PK Fc 4500 Hz Gain -1.5 dB Q 2.4
-Filter 6: ON PK Fc 6000 Hz Gain 0 dB Q 1.0
-Filter 7: ON PK Fc 8000 Hz Gain -2.0 dB Q 3.0
-Filter 8: ON HSC Fc 11500 Hz Gain 2.5 dB Q 0.71
-Filter 9: ON PK Fc 14000 Hz Gain 0 dB Q 1.0
-Filter 10: ON PK Fc 16000 Hz Gain 0 dB Q 1.0`,
-  },
-];
 
 const UDEV_RULE_SNIPPET = `# /etc/udev/rules.d/69-cayin-ru3.rules
 # Grants active desktop seat access (WebHID & hidraw) to Cayin RU3 (UAC 1.0 & UAC 2.0)
@@ -346,23 +311,6 @@ export const App: React.FC = () => {
     }));
   };
 
-  const peakCurveDb = useMemo(() => {
-    const freqs = generateLogFrequencies(200, 20, 20_000);
-    let peak = -Infinity;
-    for (const f of freqs) {
-      let sum = peq.preamp;
-      for (const b of peq.bands) sum += evaluateBandResponseDb(b, f);
-      if (sum > peak) peak = sum;
-    }
-    return peak;
-  }, [peq]);
-
-  const handleAutoPreamp = () => {
-    const suggested = computeAutoHeadroomPreamp(peakCurveDb, peq.preamp);
-    setPeq((prev) => ({ ...prev, preamp: suggested }));
-    setStatusMsg(`Auto-headroom set integer preamp to ${suggested} dB to prevent digital clipping.`);
-  };
-
   const openImportExport = () => {
     setIoText(serializeToAutoEqTxt(peq));
     setIoModalOpen(true);
@@ -598,26 +546,9 @@ export const App: React.FC = () => {
                 <span className="mono-badge">
                   {peq.preamp > 0 ? `+${peq.preamp}` : peq.preamp} dB
                 </span>
-                <button className="btn btn-sm" onClick={handleAutoPreamp} title="Set negative preamp to avoid >0 dB clipping">
-                  <Sparkles size={13} />
-                  Auto Headroom
-                </button>
               </div>
 
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {SAMPLE_PROFILES.map((sp) => (
-                  <button
-                    key={sp.name}
-                    className="btn btn-sm"
-                    onClick={() => {
-                      const { profile } = parseEqProfileText(sp.txt);
-                      setPeq(profile);
-                      setStatusMsg(`Loaded sample curve "${sp.name}". Click Apply or Save to push to RU3.`);
-                    }}
-                  >
-                    {sp.name}
-                  </button>
-                ))}
                 <button
                   className="btn btn-sm"
                   onClick={() => {
