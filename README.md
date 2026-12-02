@@ -18,7 +18,7 @@ Reverse-engineered USB HID / WebHID protocol specification, TypeScript SDK, inte
   - Supports `Peak (PK)`, `LowShelf (LSC)`, `HighShelf (HSC)`, `LowPass (LPQ)`, `HighPass (HPQ)`, and `Bypass`, plus switching across all 10 hardware EQ modes (`OFF`, `Jazz`, `Pop`, `Rock`, `Dance`, `R&B`, `Classical`, `Hip-Hop`, `Custom GEQ`, `Custom PEQ`).
   - Bidirectional **Equalizer APO / AutoEQ / Squiglink `.txt`** and **Cayin `.cyeq`** import & export.
 - **Full Hardware & DAC Register Control**:
-  - Master 100-step hardware volume (`0x23`), `STD` / `HYP` (560 mW @ 32Ω) amplifier mode (`0x1D`), `PO` / `LO` output stage (`0x22`), `Low` / `High` analog gain (`0x03`), all 8 **ESS ES9069Q** digital filters (`0x11`), `L10..R10` channel balance (`0x16`), OLED brightness (`0x1F`), auto-off timer (`0x20`), theme (`0x24`), and `UAC 1.0 / 2.0` (`0x1E`).
+  - Master 100-step hardware volume (`0x23`), `STD` / `HYP` (560 mW @ 32Ω) amplifier mode (`0x1D`), `PO` / `LO` output stage (`0x22`), `Low` / `High` analog gain (`0x03`), all 8 **ESS ES9069Q** digital filters (`0x11`), `L10..R10` channel balance (`0x16`), IPS screen brightness (`0x1F`), auto-off timer (`0x20`), dual IPS themes (`0x24`), and `UAC 1.0 / 2.0` (`0x1E`).
 - **Live HID `0x4B` Packet Sniffer & Raw Workbench**:
   - Real-time 64-byte USB HID interrupt frame dissector + custom `READ (0x80)` / `WRITE (0x01)` raw command sender.
   - Includes a cycle-accurate **Cayin RU3 `V1.0.3` Simulator** when opened without physical hardware attached.

@@ -67,9 +67,9 @@ export const Ru3Opcode = {
   AMP_WORK_MODE: 0x1d,
   /** USB Audio Class (`0` = UAC 1.0 `2d87:003a`, `1` = UAC 2.0 `2d87:003b`) */
   UAC_VERSION: 0x1e,
-  /** OLED backlight brightness (`wire = level + 1`, UI `1..9` <-> wire `2..10`) */
+  /** IPS backlight brightness (`wire = level + 1`, UI `1..9` <-> wire `2..10`) */
   SCREEN_BRIGHTNESS: 0x1f,
-  /** OLED sleep timer (`0`=10s, `1`=20s, `2`=30s, `3`=40s, `4`=50s, `5`=60s, `6`=Never) */
+  /** IPS sleep timer (`0`=10s, `1`=20s, `2`=30s, `3`=40s, `4`=50s, `5`=60s, `6`=Never) */
   SCREEN_AUTO_OFF: 0x20,
   /** Undocumented status register (`0x21`) observed answering reads on V1.0.3 */
   STATUS_21: 0x21,
@@ -77,7 +77,7 @@ export const Ru3Opcode = {
   OUTPUT_MODE: 0x22,
   /** Hardware digital volume (`0..100`) */
   VOLUME: 0x23,
-  /** Device OLED UI theme (`0` = Theme 1, `2` = Theme 3) */
+  /** Device IPS screen UI theme (`0` = Theme 1, `2` = Theme 2) */
   THEME: 0x24,
   /** Reboot into `0666:0888` DFU bootloader */
   ENTER_UPDATE_MODE: 0xff,
@@ -117,7 +117,7 @@ export const OPCODE_NAMES: Record<number, string> = {
   0x21: 'STATUS_21',
   0x22: 'OUTPUT_MODE (PO/LO)',
   0x23: 'VOLUME (0..100)',
-  0x24: 'OLED_THEME',
+  0x24: 'IPS_THEME',
   0xff: 'ENTER_DFU_MODE',
 };
 

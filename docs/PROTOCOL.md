@@ -58,11 +58,11 @@ Every command is transmitted as a 64-byte HID Output Report (`0x4B` + 63 zero-pa
 | `0x1A` | `EQ_MODE` | R/W | `u8`: `0..9` | Active EQ mode (`0`=OFF, `1..7`=Factory Presets, `8`=Custom GEQ, `9`=Custom PEQ). |
 | `0x1D` | `AMP_WORK_MODE` | W | `u8`: `0`=STD, `1`=HYP | Amplifier rail drive (`0` = Standard, `1` = Hyper Mode 560 mW @ 32Ω). Write-only on `V1.0.3`. |
 | `0x1E` | `UAC_VERSION` | R/W | `u8`: `0`=UAC1, `1`=UAC2 | Switches between UAC 1.0 (`2d87:003a`) and UAC 2.0 (`2d87:003b`); triggers USB re-enumeration. |
-| `0x1F` | `SCREEN_BRIGHTNESS`| R/W | `u8`: `2..10` (`level + 1`) | OLED brightness UI level `1..9` (`wire = level + 1`). Note: factory fresh may read `0x01` -> clamp `max(1, raw-1)`. |
-| `0x20` | `SCREEN_AUTO_OFF` | R/W | `u8`: `0..6` | OLED timeout: `0`=10s, `1`=20s, `2`=30s, `3`=40s, `4`=50s, `5`=60s, `6`=Never. |
+| `0x1F` | `SCREEN_BRIGHTNESS`| R/W | `u8`: `2..10` (`level + 1`) | IPS screen brightness UI level `1..9` (`wire = level + 1`). Note: factory fresh may read `0x01` -> clamp `max(1, raw-1)`. |
+| `0x20` | `SCREEN_AUTO_OFF` | R/W | `u8`: `0..6` | IPS screen timeout: `0`=10s, `1`=20s, `2`=30s, `3`=40s, `4`=50s, `5`=60s, `6`=Never. |
 | `0x22` | `OUTPUT_MODE` | R/W | `u8`: `0`=PO, `1`=LO | `0` = Phone Out (variable volume), `1` = Line Out (fixed full-scale output). |
 | `0x23` | `VOLUME` | R/W | `u8`: `0..100` | Master 100-step hardware volume (`0`..`100`). |
-| `0x24` | `THEME` | R/W | `u8`: `0` or `2` | On-device OLED UI theme (`0` = Theme 1, `2` = Theme 3). |
+| `0x24` | `THEME` | R/W | `u8`: `0` or `2` | On-device IPS screen UI theme (`0` = Theme 1, `2` = Theme 2). |
 | `0xFF` | `ENTER_UPDATE_MODE`| W | *(empty)* | Reboots SPV5068 into `0666:0888` DFU bootloader mode. |
 
 ---

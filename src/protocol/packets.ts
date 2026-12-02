@@ -295,10 +295,12 @@ export function dissectPacket(direction: 'TX' | 'RX', payload: Uint8Array): Diss
     const bal = decodeChannelBalanceByte(payload[3]);
     summary = `Channel Balance = ${bal === 0 ? 'Center (0)' : bal < 0 ? `L${Math.abs(bal)}` : `R${bal}`}`;
   } else if (opcode === Ru3Opcode.SCREEN_BRIGHTNESS && (direction === 'RX' || rw === HidDirection.WRITE)) {
-    summary = `OLED Brightness = Level ${decodeScreenBrightnessByte(payload[3])} (wire=0x${payload[3].toString(16).padStart(2, '0')})`;
+    summary = `IPS Brightness = Level ${decodeScreenBrightnessByte(payload[3])} (wire=0x${payload[3].toString(16).padStart(2, '0')})`;
   } else if (opcode === Ru3Opcode.SCREEN_AUTO_OFF && (direction === 'RX' || rw === HidDirection.WRITE)) {
     const labels = ['10s', '20s', '30s', '40s', '50s', '60s', 'Never'];
-    summary = `OLED Auto-Off = ${labels[payload[3]] ?? payload[3]}`;
+    summary = `IPS Auto-Off = ${labels[payload[3]] ?? payload[3]}`;
+  } else if (opcode === Ru3Opcode.THEME && (direction === 'RX' || rw === HidDirection.WRITE)) {
+    summary = `IPS Theme = ${payload[3] === 2 ? 'Theme 2 (0x02)' : 'Theme 1 (0x00)'}`;
   } else if (opcode === Ru3Opcode.UAC_VERSION && (direction === 'RX' || rw === HidDirection.WRITE)) {
     summary = `USB Audio Class = ${payload[3] === 0 ? 'UAC 1.0 (2d87:003a)' : 'UAC 2.0 (2d87:003b)'}`;
   }

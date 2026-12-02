@@ -40,7 +40,7 @@ import {
   type Ru3DeviceState,
 } from './protocol/index.ts';
 import { EqGraph } from './components/EqGraph.tsx';
-import { OledPreview } from './components/OledPreview.tsx';
+import { IpsPreview } from './components/IpsPreview.tsx';
 
 type ActiveTab = 'peq' | 'hardware' | 'sniffer' | 'protocol';
 
@@ -681,7 +681,13 @@ export const App: React.FC = () => {
       {/* TAB 2: HARDWARE & DAC CONTROLS */}
       {tab === 'hardware' && (
         <div className="hw-layout">
-          <OledPreview state={deviceState} />
+          <IpsPreview
+            state={deviceState}
+            onSelectTheme={async (theme) => {
+              setDeviceState((s) => ({ ...s, theme }));
+              await clientRef.current?.setTheme(theme);
+            }}
+          />
 
           <div className="card">
             <div className="card-header">
@@ -859,10 +865,10 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* OLED Brightness */}
+              {/* IPS Brightness */}
               <div className="ctrl-box">
                 <div className="ctrl-head">
-                  <span>OLED Screen Brightness</span>
+                  <span>IPS Screen Brightness</span>
                   <span className="ctrl-opcode">CMD 0x1F · Level {deviceState.screenBrightness}/9</span>
                 </div>
                 <input
@@ -911,7 +917,7 @@ export const App: React.FC = () => {
               {/* Screen Auto-Off */}
               <div className="ctrl-box">
                 <div className="ctrl-head">
-                  <span>OLED Auto-Sleep Timer</span>
+                  <span>IPS Screen Auto-Sleep Timer</span>
                   <span className="ctrl-opcode">CMD 0x20</span>
                 </div>
                 <div className="seg-group">
@@ -931,13 +937,13 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* Display Theme & UAC */}
+              {/* IPS Screen & UAC */}
               <div className="ctrl-box">
                 <div className="ctrl-head">
-                  <span>OLED Theme &amp; USB Audio Class</span>
+                  <span>IPS Screen &amp; USB Audio Class</span>
                   <span className="ctrl-opcode">CMD 0x24 / 0x1E</span>
                 </div>
-                <div className="seg-group">
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                   <button
                     className={`seg-btn ${deviceState.theme === 0 ? 'active' : ''}`}
                     onClick={async () => {
@@ -954,8 +960,10 @@ export const App: React.FC = () => {
                       await clientRef.current?.setTheme(2);
                     }}
                   >
-                    Theme 3
+                    Theme 2
                   </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                   <button
                     className={`seg-btn ${deviceState.uacVersion === 0 ? 'active' : ''}`}
                     onClick={async () => {
@@ -1316,7 +1324,7 @@ export const App: React.FC = () => {
                     <td><code>0x24</code></td>
                     <td>THEME</td>
                     <td>R/W</td>
-                    <td><code>0</code> = Theme 1, <code>2</code> = Theme 3</td>
+                    <td><code>0</code> = Theme 1, <code>2</code> = Theme 2 (IPS screen UI theme)</td>
                   </tr>
                   <tr>
                     <td><code>0xFF</code></td>

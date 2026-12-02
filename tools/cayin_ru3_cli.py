@@ -154,8 +154,8 @@ def cmd_status(dev: Ru3Hid):
     print(f"Active EQ Mode   : {eq_mode} ({EQ_MODES.get(eq_mode, 'Unknown')})")
     print(f"ES9069Q Filter   : {flt} ({ES9069Q_FILTERS.get(flt, 'Unknown')})")
     print(f"Channel Balance  : {'Center (0)' if bal == 0 else f'L{-bal}' if bal < 0 else f'R{bal}'}")
-    print(f"OLED Brightness  : {bright} / 9")
-    print(f"OLED Auto-Off    : {['10s','20s','30s','40s','50s','60s','Never'][min(6, auto_off)]}")
+    print(f"IPS Brightness   : {bright} / 9")
+    print(f"IPS Auto-Off     : {['10s','20s','30s','40s','50s','60s','Never'][min(6, auto_off)]}")
 
 
 def cmd_pull(dev: Ru3Hid, slot: int):

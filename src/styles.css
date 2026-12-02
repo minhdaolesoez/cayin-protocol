@@ -502,68 +502,87 @@ input[type='range'] {
   }
 }
 
-.oled-chassis {
+.ips-chassis {
   background: linear-gradient(160deg, #1b1f2a 0%, #0d1017 100%);
   border: 1px solid #2c3346;
   border-radius: 18px;
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 36px rgba(0, 0, 0, 0.45);
+  align-self: start;
 }
 
-.oled-screen {
-  background: #040608;
-  border: 2px solid #232938;
-  border-radius: 12px;
-  padding: 18px;
-  font-family: var(--font-mono);
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 28px rgba(229, 122, 46, 0.08);
-}
-
-.oled-top {
+.ips-theme-frame {
+  background: #0c0f16;
+  border: 1px solid #232a3b;
+  border-radius: 13px;
+  padding: 10px 12px 12px;
   display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #f59e0b;
-  letter-spacing: 0.06em;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.oled-vol-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 12px;
+.ips-theme-frame:hover {
+  border-color: #3a4560;
 }
 
-.oled-vol-big {
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1;
-  color: #f8fafc;
-}
-
-.oled-badges {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.oled-badge {
-  font-size: 10.5px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid #334155;
-  color: #cbd5e1;
-}
-
-.oled-badge.accent {
+.ips-theme-frame.active-orange {
   border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(229, 122, 46, 0.35), 0 8px 24px rgba(229, 122, 46, 0.12);
+}
+
+.ips-theme-frame.active-blue {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(56, 189, 248, 0.14);
+}
+
+.ips-theme-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.ips-active-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.ips-active-tag.orange {
+  background: rgba(229, 122, 46, 0.18);
   color: #fdba74;
+  border: 1px solid rgba(229, 122, 46, 0.45);
+}
+
+.ips-active-tag.blue {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.ips-bezel {
+  background: #040507;
+  border: 3px solid #1b202c;
+  border-radius: 11px;
+  padding: 2px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  transition: opacity 0.15s ease;
+}
+
+.ips-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
 }
 
 .controls-grid {
